@@ -877,6 +877,39 @@ function setupUI() {
         if(e.key === 'ArrowRight' || e.key === 'd') player.nextDir = {x: 1, y: 0};
         if(e.key === 'Escape' || e.key === 'p') pauseGame();
     });
+
+    // Touch Swipes (Full Screen)
+    let touchStartX = 0;
+    let touchStartY = 0;
+    
+    window.addEventListener('touchstart', e => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+    }, {passive: false});
+
+    window.addEventListener('touchmove', e => {
+        if(state === 'PLAYING') e.preventDefault(); // Prevent scrolling while playing
+    }, {passive: false});
+
+    window.addEventListener('touchend', e => {
+        if (state !== 'PLAYING' || !player) return;
+        let touchEndX = e.changedTouches[0].screenX;
+        let touchEndY = e.changedTouches[0].screenY;
+        
+        let dx = touchEndX - touchStartX;
+        let dy = touchEndY - touchStartY;
+        
+        // Require a minimum swipe distance of 25px
+        if (Math.abs(dx) > 25 || Math.abs(dy) > 25) {
+            if (Math.abs(dx) > Math.abs(dy)) {
+                if (dx > 0) player.nextDir = {x: 1, y: 0};
+                else player.nextDir = {x: -1, y: 0};
+            } else {
+                if (dy > 0) player.nextDir = {x: 0, y: 1};
+                else player.nextDir = {x: 0, y: -1};
+            }
+        }
+    }, {passive: false});
 }
 
 function startGame() {
