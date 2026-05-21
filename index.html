@@ -915,6 +915,7 @@ function setupUI() {
 function startGame() {
     document.getElementById('select-screen').classList.add('hidden');
     document.getElementById('hud').classList.remove('hidden');
+    document.getElementById('dpad-container').classList.remove('hidden');
     
     score = 0;
     lives = 3;
@@ -974,6 +975,7 @@ function goToMenu() {
     document.getElementById('pause-screen').classList.add('hidden');
     document.getElementById('gameover-screen').classList.add('hidden');
     document.getElementById('hud').classList.add('hidden');
+    document.getElementById('dpad-container').classList.add('hidden');
     document.getElementById('splash-screen').classList.remove('hidden');
 }
 
